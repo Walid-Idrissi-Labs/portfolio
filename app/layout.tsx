@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "./globals.css";
-import { dmSerifFont, ibmFont, unboundedFont } from "./fonts";
+import { dmSerifFont, geistMonoFont, geistPixelFont, unboundedFont } from "./fonts";
 import SmoothScroll from "./components/utilities/SmoothScroll";
 import { ConsoleSignature } from "./components/utilities/console-signature";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
@@ -70,7 +70,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${unboundedFont.variable} ${ibmFont.variable} ${dmSerifFont.variable}`}>
+    <html lang="en" className={`${unboundedFont.variable} ${geistMonoFont.variable} ${geistPixelFont.variable} ${dmSerifFont.variable}`}>
       <body className="bg-black text-white no-scrollbar">
         <SmoothScroll />
         <ConsoleSignature />

@@ -33,6 +33,28 @@ html, body {
   to { background-position: 50% 300%; }
 }
 
+/* Pixel avatar in the highlight section (ui/highlighter-section.tsx).
+   Transform-only so it runs on the compositor, and PauseOffscreen freezes it
+   when the section is offscreen. Drifts on both axes so it reads as floating,
+   not bobbing. */
+@keyframes pixel-avatar-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(6px, -7px, 0); }
+  50% { transform: translate3d(0, -11px, 0); }
+  75% { transform: translate3d(-6px, -6px, 0); }
+}
+
+.pixel-avatar {
+  animation: pixel-avatar-float 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-avatar {
+    animation: none;
+  }
+}
+
 /* PauseOffscreen (utilities/pause-offscreen.tsx) sets this attribute while
    its subtree is far from the viewport. The gradient-clipped text animations
    above repaint every frame and can't run on the compositor, so freezing them

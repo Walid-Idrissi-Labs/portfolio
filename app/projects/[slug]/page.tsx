@@ -84,7 +84,7 @@ export default async function ProjectPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <section className="fixed inset-x-0 top-0 flex items-center justify-center px-6 xl:px-16 z-90">
-        <div className="flex justify-around px-1 lg:px-1 font-ibm font-weight-500">
+        <div className="flex justify-around px-1 lg:px-1 font-geistmono font-weight-500">
           <PillNav
             logos={[walid_1, walid_2]}
             logoAlt="Walid"

@@ -51,7 +51,7 @@ const items = [
 
         <a
           href="#contact"
-          className="group ml-auto flex w-fit items-center gap-2 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
+          className="group ml-auto flex w-fit items-center gap-2 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
         >
           get in touch — head down to the contact section
           <MoveDown

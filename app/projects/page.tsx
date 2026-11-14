@@ -37,7 +37,7 @@ export default function CataloguePage() {
   return (
     <>
       <section className="fixed inset-x-0 top-0 flex items-center justify-center px-6 xl:px-16 z-90">
-        <div className="flex justify-around px-1 lg:px-1 font-ibm font-weight-500">
+        <div className="flex justify-around px-1 lg:px-1 font-geistmono font-weight-500">
           <PillNav
             logos={[walid_1, walid_2]}
             logoAlt="Walid"
@@ -80,7 +80,7 @@ export default function CataloguePage() {
         <div className="absolute inset-x-0 top-24 z-20 flex items-center px-6 md:top-28 md:px-10">
           <Link
             href="/"
-            className="group flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-4 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-300 backdrop-blur transition-colors duration-300 hover:border-beige_bright/60 hover:text-beige_bright"
+            className="group flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-4 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-300 backdrop-blur transition-colors duration-300 hover:border-beige_bright/60 hover:text-beige_bright"
           >
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">
               ←
@@ -91,7 +91,7 @@ export default function CataloguePage() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-10">
           <AnimatedContainer duration={1.2} initialY={18}>
-            <p className="font-ibm text-[10px] uppercase tracking-[0.35em] text-slate md:text-xs">
+            <p className="font-geistmono text-[10px] uppercase tracking-[0.35em] text-slate md:text-xs">
               the full index
             </p>
           </AnimatedContainer>
@@ -103,7 +103,7 @@ export default function CataloguePage() {
             </h1>
           </AnimatedContainer>
           <AnimatedContainer duration={1.4} delay={0.3} initialY={18}>
-            <p className="mt-4 font-ibm text-[10px] uppercase tracking-[0.25em] text-neutral-500 md:mt-6 md:text-xs">
+            <p className="mt-4 font-geistmono text-[10px] uppercase tracking-[0.25em] text-neutral-500 md:mt-6 md:text-xs">
               {entryCount} entries · {inProgressCount} in progress · more compiling
             </p>
           </AnimatedContainer>

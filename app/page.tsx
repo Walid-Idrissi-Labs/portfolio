@@ -84,7 +84,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <section className="fixed inset-x-0 top-0 flex items-center justify-center px-6 xl:px-16 z-90">
-        <div className="flex justify-around px-1 lg:px-1 font-ibm font-weight-500">
+        <div className="flex justify-around px-1 lg:px-1 font-geistmono font-weight-500">
           <PillNav
             logos={[walid_1, walid_2]}
             logoAlt="Walid"
@@ -156,7 +156,7 @@ export default function Home() {
 
           <Link
             href="/projects"
-            className="group -mt-6 mb-8 flex items-center gap-2 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
+            className="group -mt-6 mb-8 flex items-center gap-2 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
           >
             view the full catalogue
             <MoveRight

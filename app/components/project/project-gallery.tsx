@@ -93,7 +93,7 @@ function PrivateCaptures({ demoAvailable }: { demoAvailable: boolean }) {
       {demoAvailable && (
         <a
           href="#see-it"
-          className="inline-flex w-fit items-center gap-1.5 font-ibm text-[10px] uppercase tracking-[0.3em] text-slate transition-colors duration-300 hover:text-beige_bright"
+          className="inline-flex w-fit items-center gap-1.5 font-geistmono text-[10px] uppercase tracking-[0.3em] text-slate transition-colors duration-300 hover:text-beige_bright"
         >
           Request a demo instead
           <ArrowDown className="h-3 w-3" strokeWidth={1.5} />
@@ -160,7 +160,7 @@ function PinnedStrip({ slug, shots }: ProjectGalleryProps) {
   return (
     <div ref={outerRef} style={{ height: `${shots.length * 80 + 100}vh` }}>
       <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pb-8 font-ibm text-[10px] uppercase tracking-[0.3em] text-slate md:px-10 md:text-xs">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pb-8 font-geistmono text-[10px] uppercase tracking-[0.3em] text-slate md:px-10 md:text-xs">
           <span>captures</span>
           <span aria-live="polite">
             <span className="text-beige_bright">{String(active + 1).padStart(2, "0")}</span>
@@ -262,7 +262,7 @@ function SwipeStrip({ slug, shots }: ProjectGalleryProps) {
           </div>
         ))}
       </div>
-      <p className="px-6 font-ibm text-[10px] uppercase tracking-[0.3em] text-slate">swipe →</p>
+      <p className="px-6 font-geistmono text-[10px] uppercase tracking-[0.3em] text-slate">swipe →</p>
     </div>
   );
 }
@@ -287,7 +287,7 @@ function Frame({ slug, shot, index }: { slug: string; shot: ProjectScreenshot; i
           <span className="h-2 w-2 rounded-full bg-red/80" />
           <span className="h-2 w-2 rounded-full bg-beige_dark/80" />
           <span className="h-2 w-2 rounded-full bg-slate/80" />
-          <span className="ml-auto truncate font-ibm text-[9px] uppercase tracking-[0.2em] text-slate md:text-[10px]">
+          <span className="ml-auto truncate font-geistmono text-[9px] uppercase tracking-[0.2em] text-slate md:text-[10px]">
             ~/{slug}/{String(index + 1).padStart(2, "0")}.webp
           </span>
         </div>

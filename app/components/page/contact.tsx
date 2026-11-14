@@ -69,7 +69,7 @@ export function ContactExperience() {
       <div className="lg:col-start-1 lg:row-start-1">
         <motion.p
           variants={entrance}
-          className="font-ibm text-[11px] uppercase tracking-[0.35em] text-neutral-500"
+          className="font-geistmono text-[11px] uppercase tracking-[0.35em] text-neutral-500"
         >
           [ get in touch ]
         </motion.p>
@@ -88,7 +88,7 @@ export function ContactExperience() {
           textAlign="left"
         >
           <span className="block">Let’s Shape</span>
-          <span className="block font-ibm font-thin italic text-slate">What’s Next.</span>
+          <span className="block font-geistmono font-thin text-slate">What’s Next.</span>
         </SplitText>
 
         <motion.p
@@ -154,10 +154,10 @@ function ContactChannels() {
         href={`mailto:${EMAIL}`}
         className="group flex flex-col items-start gap-2 border-l border-white/10 pl-4 text-left transition-colors duration-300 hover:border-beige_bright/60"
       >
-        <span className="font-ibm text-[10px] uppercase tracking-[0.3em] text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300">
+        <span className="font-geistpixel text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300 sm:tracking-[0.3em]">
           email
         </span>
-        <span className="flex items-center gap-2 font-ibm text-sm font-light text-neutral-200 transition-colors duration-300 group-hover:text-beige_bright md:text-[15px]">
+        <span className="flex items-center gap-2 font-geistmono text-sm font-light text-neutral-200 transition-colors duration-300 group-hover:text-beige_bright md:text-[15px]">
           <span className="break-all">{EMAIL}</span>
         </span>
       </a>
@@ -172,24 +172,24 @@ function ContactChannels() {
 function Channel({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2 border-l border-white/10 pl-4">
-      <span className="font-ibm text-[10px] uppercase tracking-[0.3em] text-neutral-500">
+      <span className="font-geistpixel text-[11px] uppercase tracking-[0.25em] text-neutral-500 sm:tracking-[0.3em]">
         {label}
       </span>
-      <span className="font-ibm text-sm font-light text-neutral-200 md:text-[15px]">{value}</span>
+      <span className="font-geistmono text-sm font-light text-neutral-200 md:text-[15px]">{value}</span>
     </div>
   );
 }
 
 function SocialLinks() {
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:justify-start">
+    <div className="mt-10 flex flex-wrap items-stretch justify-center gap-x-6 gap-y-4 sm:gap-x-8">
       {SOCIAL_LINKS.map(({ label, href }) => (
         <a
           key={label}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center gap-1.5 border-b border-white/10 pb-1.5 font-ibm text-[11px] uppercase tracking-[0.3em] text-neutral-400 transition-colors duration-300 hover:border-beige_bright/70 hover:text-beige_bright"
+          className="group flex h-full items-center justify-center gap-1.5 border-b border-white/10 pb-1.5 font-geistpixel text-[12px] uppercase tracking-[0.25em] text-neutral-400 transition-colors duration-300 hover:border-beige_bright/70 hover:text-beige_bright sm:text-[13px] sm:tracking-[0.3em]"
         >
           {label}
           <ArrowUpRight
@@ -216,7 +216,7 @@ function validate(values: FormValues): FormErrors {
 }
 
 const inputClasses =
-  "w-full bg-transparent pb-3.5 pt-2.5 font-ibm text-base font-light text-beige_bright caret-beige_bright outline-none placeholder:text-neutral-700 md:text-[17px]";
+  "w-full bg-transparent pb-3.5 pt-2.5 font-geistmono text-base font-light text-beige_bright caret-beige_bright outline-none placeholder:text-neutral-700 md:text-[17px]";
 
 // Same material as the nav (app/lib/glass.ts) — no local overrides.
 const panelStyle: React.CSSProperties = liquidGlassStyle;
@@ -292,10 +292,10 @@ function ContactForm() {
 
   return (
     <div className="relative h-full">
-      <span aria-hidden="true" className="pointer-events-none absolute -top-2.5 -left-2 select-none font-ibm text-sm text-neutral-600">+</span>
-      <span aria-hidden="true" className="pointer-events-none absolute -top-2.5 -right-2 select-none font-ibm text-sm text-neutral-600">+</span>
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-3 -left-2 select-none font-ibm text-sm text-neutral-600">+</span>
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-3 -right-2 select-none font-ibm text-sm text-neutral-600">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -top-2.5 -left-2 select-none font-geistmono text-sm text-neutral-600">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -top-2.5 -right-2 select-none font-geistmono text-sm text-neutral-600">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-3 -left-2 select-none font-geistmono text-sm text-neutral-600">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-3 -right-2 select-none font-geistmono text-sm text-neutral-600">+</span>
 
       <div
         className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-6 sm:p-8 md:p-9"
@@ -323,11 +323,8 @@ function ContactForm() {
               className="relative z-10 flex h-full flex-col"
             >
               <div className="flex items-center justify-between gap-4">
-                <p className="font-ibm text-[10px] uppercase tracking-[0.3em] text-neutral-500">
+                <p className="font-geistpixel text-[10px] uppercase tracking-[0.3em] text-neutral-500">
                   {"// new message"}
-                </p>
-                <p className="font-ibm text-[10px] uppercase tracking-[0.2em] text-neutral-600">
-                  * all fields required
                 </p>
               </div>
 
@@ -422,7 +419,7 @@ function ContactForm() {
                       aria-hidden="true"
                       className="absolute inset-0 translate-y-[102%] bg-beige_bright transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
                     />
-                    <span className="relative z-10 flex items-center gap-3 font-ibm text-xs uppercase tracking-[0.3em] text-beige_bright transition-colors duration-500 group-hover:text-black">
+                    <span className="relative z-10 flex items-center gap-3 font-geistpixel text-xs uppercase tracking-[0.3em] text-beige_bright transition-colors duration-500 group-hover:text-black">
                       {status === "sending" ? (
                         <>
                           <span
@@ -451,7 +448,7 @@ function ContactForm() {
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="mt-4 font-ibm text-[11px] leading-relaxed text-red"
+                      className="mt-4 font-geistmono text-[11px] leading-relaxed text-red"
                     >
                       {"// transmission failed — try again, or reach me directly at "}
                       <a
@@ -490,11 +487,11 @@ function FormField({
   return (
     <div className="group/field">
       <div className="flex items-baseline gap-3">
-        <span className="font-ibm text-[10px] text-neutral-600">{index}</span>
+        <span className="font-geistpixel text-[10px] text-neutral-600">{index}</span>
         <label
           htmlFor={id}
           className={cn(
-            "font-ibm text-[10px] uppercase tracking-[0.3em] transition-colors duration-300",
+            "font-geistpixel text-[10px] uppercase tracking-[0.3em] transition-colors duration-300",
             error
               ? "text-red"
               : "text-neutral-500 group-focus-within/field:text-beige_bright",
@@ -503,7 +500,7 @@ function FormField({
           {label}
         </label>
         {!error && hint && (
-          <span className="ml-auto font-ibm text-[10px] text-neutral-600">{hint}</span>
+          <span className="ml-auto font-geistpixel text-[10px] text-neutral-600">{hint}</span>
         )}
         <AnimatePresence>
           {error && (
@@ -513,7 +510,7 @@ function FormField({
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="ml-auto font-ibm text-[10px] tracking-wider text-red"
+              className="ml-auto font-geistpixel text-[10px] tracking-wider text-red"
             >
               {error}
             </motion.span>
@@ -585,7 +582,7 @@ function SuccessView({
         Message <span className="font-dmserif italic text-slate">received.</span>
       </h2>
 
-      <p className="max-w-md font-ibm text-sm font-light leading-relaxed text-neutral-400">
+      <p className="max-w-md font-geistmono text-sm font-light leading-relaxed text-neutral-400">
         Thanks{firstName ? ` ${firstName}` : ""} — it&apos;s in my inbox. Expect a reply at{" "}
         <span className="text-neutral-200">{email}</span> within 24 hours.
       </p>
@@ -594,13 +591,13 @@ function SuccessView({
         <button
           type="button"
           onClick={onReset}
-          className="cursor-pointer rounded-full border border-white/15 px-5 py-2.5 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-300 transition-colors duration-300 hover:border-beige_bright/60 hover:text-beige_bright"
+          className="cursor-pointer rounded-full border border-white/15 px-5 py-2.5 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-300 transition-colors duration-300 hover:border-beige_bright/60 hover:text-beige_bright"
         >
           send another
         </button>
         <Link
           href="/"
-          className="group flex items-center gap-2 px-2 py-2.5 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
+          className="group flex items-center gap-2 px-2 py-2.5 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
         >
           <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">
             ←
@@ -620,7 +617,7 @@ function MarqueeRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
       {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
         <span
           key={`${item}-${i}`}
-          className="flex items-center whitespace-nowrap font-ibm text-[10px] uppercase tracking-[0.4em] text-neutral-600"
+          className="flex items-center whitespace-nowrap font-geistpixel text-[10px] uppercase tracking-[0.4em] text-neutral-600"
         >
           <span className="px-7">{item}</span>
           <span aria-hidden="true" className="text-neutral-800">

@@ -71,7 +71,7 @@ function FeatureRow({
             {String(index + 1).padStart(2, "0")}
           </span>
           <h3 className="font-unbounded text-lg text-beige_bright md:col-span-4 md:text-xl">{feature.title}</h3>
-          <p className="font-ibm text-sm/[1.125rem] font-light text-neutral-400 md:col-span-6 md:text-base/[1.375rem]">
+          <p className="font-geistmono text-sm/[1.125rem] font-light text-neutral-400 md:col-span-6 md:text-base/[1.375rem]">
             {feature.body}
           </p>
         </div>

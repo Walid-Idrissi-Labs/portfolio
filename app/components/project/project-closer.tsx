@@ -28,7 +28,7 @@ export function ProjectCloser({
     <section className="relative mt-24 overflow-hidden border-t border-white/10 bg-[radial-gradient(45%_180px_at_50%_0%,rgba(242,230,216,0.07),transparent)] md:mt-32">
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-8 px-6 py-24 text-center md:gap-10 md:py-32">
         <AnimatedContainer initialY={16} duration={1.2}>
-          <p className="font-ibm text-[10px] uppercase tracking-[0.35em] text-slate md:text-xs">
+          <p className="font-geistmono text-[10px] uppercase tracking-[0.35em] text-slate md:text-xs">
             {kicker}
           </p>
         </AnimatedContainer>
@@ -44,10 +44,10 @@ export function ProjectCloser({
         </AnimatedContainer>
 
         <AnimatedContainer initialY={20} duration={1.4} delay={0.3}>
-          <p className="max-w-xl font-unbounded font-extralight text-sm leading-relaxed text-neutral-400 md:text-base">
+          <p className="max-w-xl font-geistmono font-extralight text-sm leading-relaxed text-neutral-400 md:text-base">
             I&apos;m open to opportunities, collaborations, and conversations 
           </p>
-          <p className="max-w-xl font-unbounded font-extralight text-sm leading-relaxed text-neutral-400 md:text-base">
+          <p className="max-w-xl font-geistmono font-extralight text-sm leading-relaxed text-neutral-400 md:text-base">
             if {showCatalogueLink ? "this project" : "any of these projects"} sparked an idea, my inbox is the shortest path to {showCatalogueLink ? "it" : "them"}.
           </p>
         </AnimatedContainer>
@@ -58,7 +58,7 @@ export function ProjectCloser({
               <HoverBorderGradient
                 as="div"
                 containerClassName="rounded-full"
-                className="flex items-center gap-2 bg-black px-7 py-3 font-ibm text-xs uppercase tracking-[0.15em] text-faint_white md:text-sm"
+                className="flex items-center gap-2 bg-black px-7 py-3 font-geistmono text-xs uppercase tracking-[0.15em] text-faint_white md:text-sm"
               >
                 <Mail className="h-4 w-4" strokeWidth={1.5} />
                 Get in Touch
@@ -85,7 +85,7 @@ export function ProjectCloser({
           <AnimatedContainer initialY={16} duration={1.4} delay={0.6}>
             <Link
               href="/projects"
-              className="group flex items-center gap-2 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
+              className="group flex items-center gap-2 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright"
             >
               browse the full catalogue
               <MoveRight

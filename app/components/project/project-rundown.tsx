@@ -17,7 +17,7 @@ export function ProjectRundown({ project }: { project: Project }) {
       <dl className="grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
         {cells.map((cell) => (
           <div key={cell.label} className="flex flex-col gap-3 bg-black px-5 py-6 md:px-7 md:py-8">
-            <dt className="font-ibm text-[10px] uppercase tracking-[0.25em] text-slate">{cell.label}</dt>
+            <dt className="font-geistmono text-[10px] uppercase tracking-[0.25em] text-slate">{cell.label}</dt>
             <dd className="flex items-center gap-2.5 font-unbounded font-extralight text-base text-beige_bright md:text-lg">
               {cell.status && (
                 <span className="relative flex h-2 w-2 shrink-0">

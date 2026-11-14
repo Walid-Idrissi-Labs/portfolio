@@ -10,9 +10,10 @@ export default {
         extend: {
             colors,
             fontFamily: {
-                ibm: ["var(--font-ibm)", "monospace"],
                 unbounded: ["var(--font-unbounded)", "sans-serif"],
                 dmserif: ["var(--font-dmserif)", "serif"],
+                geistmono: ["var(--font-geist-mono)", "monospace"],
+                geistpixel: ["var(--font-geist-pixel)", "monospace"],
             },
             backgroundImage: {
                 "silver-text-gradient": "linear-gradient(to right, #D9D9D9, #8C8C8C)",

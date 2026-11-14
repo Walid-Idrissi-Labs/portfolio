@@ -86,7 +86,7 @@ export function ProjectBackstory({ paragraphs, year }: { paragraphs: string[]; y
             aria-controls={foldId}
             aria-expanded={isExpanded}
             onClick={toggle}
-            className="group flex cursor-pointer items-center gap-2 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright focus-visible:text-beige_bright focus-visible:outline-none"
+            className="group flex cursor-pointer items-center gap-2 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-500 transition-colors duration-300 hover:text-beige_bright focus-visible:text-beige_bright focus-visible:outline-none"
           >
             {isExpanded ? "Show Less" : "Show More…"}
             <span className={`inline-flex transition-transform duration-300 ${isExpanded ? "-rotate-90" : "rotate-90"}`}>
@@ -100,7 +100,7 @@ export function ProjectBackstory({ paragraphs, year }: { paragraphs: string[]; y
         </div>
       )}
 
-      <p className="mt-6 pr-4 text-right font-ibm text-xs uppercase tracking-[0.3em] text-slate md:text-sm">
+      <p className="mt-6 pr-4 text-right font-geistmono text-xs uppercase tracking-[0.3em] text-slate md:text-sm">
         — walid, {year}
       </p>
     </div>

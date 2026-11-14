@@ -71,7 +71,7 @@ export function Footer({ home = false }: { home?: boolean }) {
 				<div className="flex flex-col gap-1 lg:flex-row lg:gap-10 lg:shrink-0 ">
 					<AnimatedContainer className="space-y-4" initialY={-8}>
 						{/* <FrameIcon className="size-8" /> */}
-						<p className="text-muted-foreground mt-8 mb-4 text-sm md:mt-0">
+						<p className="text-muted-foreground mt-8 mb-4 text-sm font-geistmono md:mt-0">
 							© {new Date().getFullYear()} Walid IDRISSI
 						</p>
 					</AnimatedContainer>
@@ -81,7 +81,7 @@ export function Footer({ home = false }: { home?: boolean }) {
 							<AnimatedContainer key={section.label} delay={0.1 + index * 0.1} initialY={-8}>
 								<div className="mb-10 md:mb-0">
 									<h2 className="text-md font-unbounded font-medium">{section.label}</h2>
-									<ul className="text-muted-foreground mt-4 space-y-2 text-sm font-ibm font-light">
+									<ul className="text-muted-foreground mt-4 space-y-2 text-sm font-geistpixel">
 										{section.links.map((link) => {
 											// On the home page a bare #anchor scrolls on every click. From other
 											// pages next/link is needed: after a full page load the animation

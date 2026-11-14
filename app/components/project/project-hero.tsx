@@ -97,7 +97,7 @@ export function ProjectHero({ project }: { project: ProjectHeroData }) {
       >
         <Link
           href="/projects"
-          className="group flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-4 font-ibm text-[11px] uppercase tracking-[0.25em] text-neutral-300 backdrop-blur transition-colors duration-300 hover:border-beige_bright/60 hover:text-beige_bright"
+          className="group flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-4 font-geistmono text-[11px] uppercase tracking-[0.25em] text-neutral-300 backdrop-blur transition-colors duration-300 hover:border-beige_bright/60 hover:text-beige_bright"
         >
           <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">
             ←
@@ -122,14 +122,14 @@ export function ProjectHero({ project }: { project: ProjectHeroData }) {
         className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 md:px-10 md:pb-28"
       >
         <motion.div {...entrance(0.2)} className="flex flex-wrap items-center gap-2 md:gap-3">
-          <span className="flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 font-ibm text-[10px] uppercase tracking-[0.2em] text-neutral-300 backdrop-blur md:text-xs">
+          <span className="flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 font-geistmono text-[10px] uppercase tracking-[0.2em] text-neutral-300 backdrop-blur md:text-xs">
             <TypeIcon className="h-3.5 w-3.5 text-faint_white" strokeWidth={1.5} />
             {project.type}
           </span>
-          <span className="rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 font-ibm text-[10px] uppercase tracking-[0.2em] text-neutral-300 backdrop-blur md:text-xs">
+          <span className="rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 font-geistmono text-[10px] uppercase tracking-[0.2em] text-neutral-300 backdrop-blur md:text-xs">
             <span className="mr-[-0.2em]">{project.year}</span>
           </span>
-          <span className="flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 font-ibm text-[10px] uppercase tracking-[0.2em] text-neutral-300 backdrop-blur md:text-xs">
+          <span className="flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 font-geistmono text-[10px] uppercase tracking-[0.2em] text-neutral-300 backdrop-blur md:text-xs">
             <span className="relative flex h-2 w-2">
               {inProgress && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" />
@@ -160,7 +160,7 @@ export function ProjectHero({ project }: { project: ProjectHeroData }) {
       </motion.div>
 
       <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2">
-        <span className="font-ibm text-[9px] uppercase tracking-[0.35em] text-neutral-500">scroll</span>
+        <span className="font-geistmono text-[9px] uppercase tracking-[0.35em] text-neutral-500">scroll</span>
         <span className="relative block h-10 w-px overflow-hidden bg-white/10">
           {!shouldReduceMotion && (
             <motion.span

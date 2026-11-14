@@ -76,9 +76,14 @@ const TECH_COLOR_MAP: Record<string, { colorSrc: string; color: string }> = {
 };
 
 const DEFAULT_TYPOGRAPHY_CLASSES: ClipPathLinksTypographyClasses = {
-  labelBaseWeight: "font-light",
-  labelOverlayWeight: "font-medium",
+  labelBaseWeight: "",
+  labelOverlayWeight: "",
 };
+
+// Geist Pixel has only weight 400 (no weight axis), so the label weight
+// classes above are vestigial; LABEL_CLASSES is what actually styles them.
+const LABEL_CLASSES =
+  "pointer-events-none absolute bottom-1.5 left-2 max-w-[calc(100%-1rem)] overflow-hidden text-ellipsis whitespace-nowrap font-geistpixel text-[8px] tracking-[0.1em] uppercase sm:text-[9px] md:text-[10px] lg:text-xs xl:text-sm";
 
 const techLogoRows: LogoItem[][] = [
   [
@@ -353,7 +358,6 @@ type LinkBoxContentProps = {
   className?: string;
   textClassName?: string;
   imageClassName?: string;
-  labelWeightClass?: string;
 };
 
 const LinkBoxContent = ({
@@ -363,12 +367,11 @@ const LinkBoxContent = ({
   className,
   textClassName,
   imageClassName,
-  labelWeightClass,
 }: LinkBoxContentProps) => {
   return (
     <>
       <span
-        className={`pointer-events-none absolute bottom-1.5 left-2 max-w-[calc(100%-1rem)] overflow-hidden text-ellipsis whitespace-nowrap font-ibm text-[8px] tracking-[0.14em] uppercase sm:text-[9px] md:text-[10px] lg:text-xs xl:text-sm ${labelWeightClass ?? "font-light"} ${textClassName ?? "text-stone-100"}`}
+        className={`${LABEL_CLASSES} ${textClassName ?? "text-stone-100"}`}
       >
         {title}
       </span>
@@ -423,7 +426,6 @@ const LinkBox = ({
         className={className}
         textClassName={colors.boxText}
         imageClassName={colors.logoBase}
-        labelWeightClass={typography.labelBaseWeight}
       />
 
       <div
@@ -444,7 +446,7 @@ const LinkBox = ({
           }}
         />
         <span
-          className={`pointer-events-none absolute bottom-1.5 left-2 max-w-[calc(100%-1rem)] overflow-hidden text-ellipsis whitespace-nowrap font-ibm text-[8px] tracking-[0.14em] uppercase sm:text-[9px] md:text-[10px] lg:text-xs xl:text-sm ${typography.labelOverlayWeight}`}
+          className={LABEL_CLASSES}
           style={{ color: `color-mix(in srgb, ${tint} 70%, white)` }}
         >
           {imgAlt}

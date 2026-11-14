@@ -6,14 +6,6 @@ import { cn } from "../../lib/utils";
 // The brand icons below are inlined verbatim from the `dicons` library
 // (which shipped a ~3.3 MB bundle). Keeping the exact paths/fills/colors means
 // the UI is unchanged while dropping that dependency.
-function DesignaliMark({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className={className}>
-      <path strokeWidth={0} fill="currentColor" d="M2.8,1.43h7.53c3.47,0,6.15.92,8.04,2.75,1.89,1.84,2.83,4.45,2.83,7.85s-.92,5.98-2.77,7.8c-1.85,1.83-4.49,2.74-7.92,2.74H2.8V1.43Z" />
-    </svg>
-  );
-}
-
 function LinkedInIcon({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className={className}>
@@ -138,6 +130,7 @@ export function HighlighterSection() {
           >
             <HoverBorderGradient
               as="div"
+              glowScale={1.9}
               containerClassName="rounded-3xl w-full h-full"
               className="p-0 w-full h-full bg-transparent!"
             >
@@ -154,13 +147,33 @@ export function HighlighterSection() {
                       className="relative mx-auto h-67.5 w-75 md:h-67.5 md:w-75"
                       ref={scope}
                     >
-                      <DesignaliMark className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2" />
+                      {/* Pixel-art figure: 28x35 source drawn at 2x (56x70) with
+                          nearest-neighbour, quantised to the site palette so it
+                          costs ~1 KB and sits in the same colour world. The
+                          backlight is a plain radial gradient (no blur filter),
+                          and the float is CSS-only. */}
+                      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                        <div
+                          aria-hidden="true"
+                          className="absolute -inset-3 bg-[radial-gradient(closest-side,rgba(242,230,216,0.14),rgba(116,129,140,0.10)_55%,transparent)]"
+                        />
+                        <img
+                          src="/avatar-pixel.png"
+                          alt=""
+                          width={28}
+                          height={35}
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                          className="pixel-avatar relative block h-[70px] w-14 select-none [image-rendering:pixelated]"
+                        />
+                      </div>
                       {SPOTS.map(({ key, labels, className }, s) => (
                         <div
                           key={key}
                           data-spot={key}
                           className={cn(
-                            "absolute grid font-ibm rounded-3xl border border-slate-600 bg-slate-800 px-2 py-1.5 text-xs opacity-50",
+                            "absolute grid font-geistpixel rounded-3xl border border-slate-600 bg-slate-800 px-2 py-1.5 text-xs opacity-50",
                             className,
                           )}
                         >
@@ -207,7 +220,7 @@ export function HighlighterSection() {
                           </span>
                         </h3>
                       </div>
-                      <p className="my-1 mb-4 text-slate-400 font-unbounded font-light">
+                      <p className="my-1 mb-4 text-slate-400 font-geistmono font-extralight">
                         Interested in working together, discussing an idea, or
                         exploring an opportunity? I&apos;d be glad to connect.
                       </p>
