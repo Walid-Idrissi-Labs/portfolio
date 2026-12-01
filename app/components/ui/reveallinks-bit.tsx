@@ -2,12 +2,13 @@
 
 import React from "react";
 import { motion } from "motion/react";
+import { GITHUB_URL, LINKEDIN_URL } from "../../lib/site";
 
 export const RevealLinks = () => {
   return (
     <section className="flex h-full w-full flex-col items-center justify-center bg-transparent px-2 py-4 text-center lg:items-end lg:py-0 lg:text-right">
-      <FlipLink target="_blank" href="https://github.com/walid-idrissi-labs">GitHub</FlipLink>
-      <FlipLink target="_blank" href="https://linkedin.com/in/walid-idrissi-labkhati">Linkedin</FlipLink>
+      <FlipLink target="_blank" href={GITHUB_URL}>GitHub</FlipLink>
+      <FlipLink target="_blank" href={LINKEDIN_URL}>Linkedin</FlipLink>
     </section>
   );
 };
