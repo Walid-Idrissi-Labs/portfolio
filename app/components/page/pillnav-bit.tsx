@@ -266,7 +266,12 @@ const PillNav: React.FC<PillNavProps> = ({
     const brightImages = new Set<Element>();
     const measuredImages = new WeakSet<HTMLImageElement>();
 
+    // The pill row is display:none below md, so nothing can sit behind it.
+    // Sampling there would only cost a main-thread decode per image load.
+    const pillRowShown = window.matchMedia('(min-width: 768px)');
+
     const considerImage = (img: HTMLImageElement) => {
+      if (!pillRowShown.matches) return;
       // The nav's own logo images always sit "behind" the band — skip them,
       // along with anything not loaded yet (the load listener catches those).
       if (measuredImages.has(img) || img.closest('nav')) return;
@@ -343,14 +348,15 @@ const PillNav: React.FC<PillNavProps> = ({
     };
 
     // The pill row's box is stable from first paint (its intro is a clip-path
-    // wipe). Resize rebuilds (which also covers crossing the md breakpoint).
+    // wipe). Resize rescans and rebuilds: crossing the md breakpoint is when
+    // images skipped while the row was hidden get sampled.
     const settle = window.setTimeout(init, 0);
-    window.addEventListener('resize', build);
+    window.addEventListener('resize', init);
     document.addEventListener('load', onAnyLoad, true);
     return () => {
       window.clearTimeout(settle);
       window.clearTimeout(lingerTimer);
-      window.removeEventListener('resize', build);
+      window.removeEventListener('resize', init);
       document.removeEventListener('load', onAnyLoad, true);
       observer?.disconnect();
     };

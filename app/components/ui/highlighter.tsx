@@ -4,60 +4,6 @@ import React, { useEffect, useRef } from "react";
 
 import { isLowEndDevice } from "../../lib/device";
 
-interface HighlightGroupProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-// Tracks the pointer and exposes it to children as --mouse-x/--mouse-y CSS
-// variables. Works directly on the DOM (no state), so pointer movement never
-// triggers React re-renders.
-export const HighlightGroup: React.FC<HighlightGroupProps> = ({
-  children,
-  className = "",
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const boxes = Array.from(container.children) as HTMLElement[];
-    let containerSize = { w: container.offsetWidth, h: container.offsetHeight };
-
-    const initContainer = () => {
-      containerSize = { w: container.offsetWidth, h: container.offsetHeight };
-    };
-
-    const onMouseMove = (event: MouseEvent) => {
-      const rect = container.getBoundingClientRect();
-      const { w, h } = containerSize;
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const inside = x < w && x > 0 && y < h && y > 0;
-      if (!inside) return;
-      boxes.forEach((box) => {
-        const boxRect = box.getBoundingClientRect();
-        box.style.setProperty("--mouse-x", `${-(boxRect.left - rect.left) + x}px`);
-        box.style.setProperty("--mouse-y", `${-(boxRect.top - rect.top) + y}px`);
-      });
-    };
-
-    window.addEventListener("resize", initContainer);
-    window.addEventListener("mousemove", onMouseMove);
-    return () => {
-      window.removeEventListener("resize", initContainer);
-      window.removeEventListener("mousemove", onMouseMove);
-    };
-  }, []);
-
-  return (
-    <div className={className} ref={containerRef}>
-      {children}
-    </div>
-  );
-};
-
 interface ParticlesProps {
   className?: string;
   quantity?: number;

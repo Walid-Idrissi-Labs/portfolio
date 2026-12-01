@@ -44,7 +44,9 @@ export interface LogoLoopProps {
 const ANIMATION_CONFIG = {
   SMOOTH_TAU: 0.25,
   MIN_COPIES: 2,
-  COPY_HEADROOM: 2
+  // One spare copy is exactly enough: the track never shifts by more than one
+  // sequence width before it wraps, so a second spare is never on screen.
+  COPY_HEADROOM: 1
 } as const;
 
 const toCssLength = (value?: number | string): string | undefined =>

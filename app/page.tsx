@@ -122,8 +122,7 @@ export default function Home() {
           <BackgroundBeamsSection />
 
           <PauseOffscreen className="w-full flex flex-col items-center">
-            {/* The only heading with something other than flat black behind it. */}
-            <SectionHeading animationSpeed={3} glass>The Big Picture</SectionHeading>
+            <SectionHeading animationSpeed={3}>The Big Picture</SectionHeading>
 
             <section className="z-1 flex justify-center items-center h-full w-full mt-3 md:mt-4 outline-cyan-500">
               <div className="flex flex-col mx-auto w-[90vw] md:flex-row px-2 sm:px-6 md:px-10 pt-6 pb-2 md:py-40 outline-purple-600">

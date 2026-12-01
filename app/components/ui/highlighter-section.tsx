@@ -36,7 +36,7 @@ import { buttonVariants } from "../utilities/button";
 import { AnimatedContainer } from "../utilities/animated-container";
 import { HoverBorderGradient } from "../utilities/hoverbordergradient";
 
-import { HighlightGroup, Particles } from "./highlighter";
+import { Particles } from "./highlighter";
 
 // The four original chip spots. Each spot stacks its labels in one grid cell
 // (so the chip is sized by its widest label and never resizes) and crossfades
@@ -123,7 +123,7 @@ export function HighlighterSection() {
   return (
     <section className="relative mx-auto mb-20 mt-6 w-full max-w-5xl">
       <AnimatedContainer duration={1.8} delay={0}>
-        <HighlightGroup className="group h-full">
+        <div className="group h-full">
           <div
             className="group/item h-full md:col-span-6 lg:col-span-12"
             data-aos="fade-down"
@@ -308,7 +308,7 @@ export function HighlighterSection() {
               </div>
             </HoverBorderGradient>
           </div>
-        </HighlightGroup>
+        </div>
       </AnimatedContainer>
     </section>
   );
