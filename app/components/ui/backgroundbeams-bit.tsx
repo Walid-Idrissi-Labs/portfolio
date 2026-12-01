@@ -90,8 +90,6 @@ export const BackgroundBeams = React.memo(
     // offscreen they render as static gradients, which is indistinguishable.
     const inView = useInView(containerRef);
 
-    //only render on desktop, not on mobile (too expensive and doesn't look good on small screens)
-    const [isMobile, setIsMobile] = React.useState(false);
     // Touch, low-end, and reduced-motion devices keep the beams but as static
     // gradients: 50 per-frame SVG attribute tweens are the expensive part.
     const [lite, setLite] = React.useState(false);
@@ -99,16 +97,6 @@ export const BackgroundBeams = React.memo(
     React.useEffect(() => {
       setLite(isCoarsePointer() || isLowEndDevice() || prefersReducedMotion());
     }, []);
-
-    React.useEffect(() => {
-      const media = window.matchMedia("(max-width: 767px)");
-      const update = () => setIsMobile(media.matches);
-      update();
-      media.addEventListener("change", update);
-      return () => media.removeEventListener("change", update);
-    }, []);
-
-    if (isMobile) return null;
 
     const spawnCount = Math.max(
       1,
@@ -123,8 +111,11 @@ export const BackgroundBeams = React.memo(
     return (
       <div
         ref={containerRef}
+        // Desktop only (too expensive and doesn't look good on small screens).
+        // Hidden in CSS so phones never paint it, not even before hydration;
+        // display:none also keeps `inView` false, so nothing animates there.
         className={cn(
-          " absolute inset-0 flex h-full w-full items-center justify-center mask-no-repeat mask-size[40px]",
+          " absolute inset-0 hidden md:flex h-full w-full items-center justify-center mask-no-repeat mask-size[40px]",
           className,
         )}
       >

@@ -10,15 +10,14 @@ import { cn } from "../../lib/utils";
 import { colors } from "../../lib/colors";
 import { EMAIL_LIMIT, EMAIL_PATTERN, MESSAGE_LIMIT, NAME_LIMIT } from "../../lib/form-rules";
 import { liquidGlassStyle } from "../../lib/glass";
-
-const EMAIL = "walid.idrissi.labs@gmail.com";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "../../lib/site";
 
 const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/walid-idrissi-labs" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/walid-idrissi-labkhati" },
+  { label: "GitHub", href: GITHUB_URL },
+  { label: "LinkedIn", href: LINKEDIN_URL },
   {
     label: "Resume",
-    href: "https://walid-idrissi-resume.s3.us-west-2.amazonaws.com/walid-idrissi-labkhati-resume.pdf",
+    href: RESUME_URL,
   },
 ] as const;
 

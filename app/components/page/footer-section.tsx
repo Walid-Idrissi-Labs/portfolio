@@ -4,6 +4,7 @@ import { FileIcon, GithubIcon, LinkedinIcon } from 'lucide-react';
 
 import {RevealLinks} from "../ui/reveallinks-bit"
 import { AnimatedContainer } from '../utilities/animated-container';
+import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../../lib/site';
 
 interface FooterLink {
 	title: string;
@@ -35,9 +36,9 @@ const footerLinks: FooterSection[] = [
 		links: [
 
 
-			{ title: 'GitHub', href: 'https://github.com/walid-idrissi-labs', target: '_blank', icon: GithubIcon },
-			{ title: 'LinkedIn', href: 'https://linkedin.com/in/walid-idrissi-labkhati', target: '_blank', icon: LinkedinIcon },
-			{ title: 'Resume', href: 'https://walid-idrissi-resume.s3.us-west-2.amazonaws.com/walid-idrissi-labkhati-resume.pdf', target: '_blank', icon: FileIcon },
+			{ title: 'GitHub', href: GITHUB_URL, target: '_blank', icon: GithubIcon },
+			{ title: 'LinkedIn', href: LINKEDIN_URL, target: '_blank', icon: LinkedinIcon },
+			{ title: 'Resume', href: RESUME_URL, target: '_blank', icon: FileIcon },
 		],
 	},
 ];

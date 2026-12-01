@@ -3,14 +3,15 @@ import { File, Github, Linkedin, Mail, MoveRight } from "lucide-react";
 
 import { AnimatedContainer } from "../utilities/animated-container";
 import { HoverBorderGradient } from "../utilities/hoverbordergradient";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "../../lib/site";
 
 const socialLinks = [
-  { label: "Email", href: "mailto:walid.idrissi.labs@gmail.com", icon: Mail },
-  { label: "GitHub", href: "https://github.com/walid-idrissi-labs", icon: Github },
-  { label: "LinkedIn", href: "https://linkedin.com/in/walid-idrissi-labkhati", icon: Linkedin },
+  { label: "Email", href: `mailto:${EMAIL}`, icon: Mail },
+  { label: "GitHub", href: GITHUB_URL, icon: Github },
+  { label: "LinkedIn", href: LINKEDIN_URL, icon: Linkedin },
   {
     label: "Resume",
-    href: "https://walid-idrissi-resume.s3.us-west-2.amazonaws.com/walid-idrissi-labkhati-resume.pdf",
+    href: RESUME_URL,
     icon: File,
   },
 ];

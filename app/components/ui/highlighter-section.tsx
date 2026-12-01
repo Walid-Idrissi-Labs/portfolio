@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { cn } from "../../lib/utils";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "../../lib/site";
 // The brand icons below are inlined verbatim from the `dicons` library
 // (which shipped a ~3.3 MB bundle). Keeping the exact paths/fills/colors means
 // the UI is unchanged while dropping that dependency.
@@ -36,7 +37,7 @@ import { buttonVariants } from "../utilities/button";
 import { AnimatedContainer } from "../utilities/animated-container";
 import { HoverBorderGradient } from "../utilities/hoverbordergradient";
 
-import { HighlightGroup, Particles } from "./highlighter";
+import { Particles } from "./highlighter";
 
 // The four original chip spots. Each spot stacks its labels in one grid cell
 // (so the chip is sized by its widest label and never resizes) and crossfades
@@ -123,7 +124,7 @@ export function HighlighterSection() {
   return (
     <section className="relative mx-auto mb-20 mt-6 w-full max-w-5xl">
       <AnimatedContainer duration={1.8} delay={0}>
-        <HighlightGroup className="group h-full">
+        <div className="group h-full">
           <div
             className="group/item h-full md:col-span-6 lg:col-span-12"
             data-aos="fade-down"
@@ -226,7 +227,7 @@ export function HighlighterSection() {
                       </p>
                       <div className="flex flex-wrap justify-center gap-2">
                         <Link
-                          href={"mailto:walid.idrissi.labs@gmail.com"}
+                          href={`mailto:${EMAIL}`}
                           target="_blank"
                           className={cn(
                             buttonVariants({
@@ -242,7 +243,7 @@ export function HighlighterSection() {
                         </Link>
 
                         <Link
-                          href={"https://walid-idrissi-resume.s3.us-west-2.amazonaws.com/walid-idrissi-labkhati-resume.pdf"}
+                          href={RESUME_URL}
                           target="_blank"
                           className={cn(
                             buttonVariants({
@@ -258,7 +259,7 @@ export function HighlighterSection() {
                         </Link>
 
                         <Link
-                          href={"https://linkedin.com/in/walid-idrissi-labkhati"}
+                          href={LINKEDIN_URL}
                           target="_blank"
                           className={cn(
                             buttonVariants({
@@ -274,7 +275,7 @@ export function HighlighterSection() {
                         </Link>
 
                         <Link
-                          href={"https://github.com/walid-idrissi-labs"}
+                          href={GITHUB_URL}
                           target="_blank"
                           className={cn(
                             buttonVariants({
@@ -308,7 +309,7 @@ export function HighlighterSection() {
               </div>
             </HoverBorderGradient>
           </div>
-        </HighlightGroup>
+        </div>
       </AnimatedContainer>
     </section>
   );

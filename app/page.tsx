@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
-import { colors } from "./lib/colors";
-
 import AuroraSection from "./components/ui/aurora-section";
 import LogoLoopSection from "./components/ui/logoloop-section";
 import SplitTextSection from "./components/ui/splittext-section";
-import PillNav from "./components/page/pillnav-bit";
+import { SiteNav } from "./components/page/site-nav";
 import { SectionHeading } from "./components/page/section-heading";
 import BackgroundBeamsSection from "./components/ui/backgroundbeams-section";
 import StaticBackgroundBeamsSection from "./components/ui/staticbackgroundbeams-section";
@@ -31,9 +29,6 @@ export const metadata: Metadata = {
     url: "/",
   },
 };
-
-const walid_1 = "/walid_memoji_face1.webp";
-const walid_2 = "/walid_memoji_facewmac.webp";
 
 // Structured data (schema.org) so search engines can tie the site to its
 // owner and his profiles.
@@ -83,28 +78,7 @@ export default function Home() {
         // Escaping "<" keeps the JSON from ever closing the script tag early.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <section className="fixed inset-x-0 top-0 flex items-center justify-center px-6 xl:px-16 z-90">
-        <div className="flex justify-around px-1 lg:px-1 font-geistmono font-weight-500">
-          <PillNav
-            logos={[walid_1, walid_2]}
-            logoAlt="Walid"
-            items={[
-              { label: 'About', href: '#about' },
-              { label: 'Projects', href: '/projects' },
-              { label: 'Contact', href: '/contact' }
-            ]}
-            activeHref="/"
-            className="custom-nav"
-            ease="power2.easeOut"
-            baseColor="#0d0d0d99"
-            pillColor="transparent"
-            hoveredPillTextColor={colors.beige_bright}
-            pillTextColor={colors.slate}
-            heroPillTextColor={colors.beige_bright}
-            initialLoadAnimation
-          />
-        </div>
-      </section>
+      <SiteNav active="/" heroSelector="#home" />
 
       <section id="home" className="flex relative w-full h-screen flex-col items-center justify-between p-0 bg-black">
         <div className="absolute z-0 w-full h-full">
@@ -122,8 +96,7 @@ export default function Home() {
           <BackgroundBeamsSection />
 
           <PauseOffscreen className="w-full flex flex-col items-center">
-            {/* The only heading with something other than flat black behind it. */}
-            <SectionHeading animationSpeed={3} glass>The Big Picture</SectionHeading>
+            <SectionHeading animationSpeed={3}>The Big Picture</SectionHeading>
 
             <section className="z-1 flex justify-center items-center h-full w-full mt-3 md:mt-4 outline-cyan-500">
               <div className="flex flex-col mx-auto w-[90vw] md:flex-row px-2 sm:px-6 md:px-10 pt-6 pb-2 md:py-40 outline-purple-600">
