@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import PillNav from "../components/page/pillnav-bit";
+import { SiteNav } from "../components/page/site-nav";
 import GradientText from "../components/page/gradienttext-bit";
 import { Footer } from "../components/page/footer-section";
 import AuroraSection from "../components/ui/aurora-section";
@@ -11,9 +11,6 @@ import { CatalogueIndex } from "../components/catalogue/catalogue-index";
 import { ProjectCloser } from "../components/project/project-closer";
 import { colors } from "../lib/colors";
 import { projects } from "../lib/projects";
-
-const walid_1 = "/walid_memoji_face1.webp";
-const walid_2 = "/walid_memoji_facewmac.webp";
 
 const titleColors = [colors.beige_dark, colors.slate, colors.beige_bright];
 
@@ -36,29 +33,7 @@ export default function CataloguePage() {
 
   return (
     <>
-      <section className="fixed inset-x-0 top-0 flex items-center justify-center px-6 xl:px-16 z-90">
-        <div className="flex justify-around px-1 lg:px-1 font-geistmono font-weight-500">
-          <PillNav
-            logos={[walid_1, walid_2]}
-            logoAlt="Walid"
-            items={[
-              { label: "About", href: "/#about" },
-              { label: "Projects", href: "/projects" },
-              { label: "Contact", href: "/contact" },
-            ]}
-            activeHref="/projects"
-            className="custom-nav"
-            ease="power2.easeOut"
-            baseColor="#0d0d0d99"
-            pillColor="transparent"
-            hoveredPillTextColor={colors.beige_bright}
-            pillTextColor={colors.slate}
-            heroPillTextColor={colors.beige_bright}
-            heroSelector="#catalogue-hero"
-            initialLoadAnimation
-          />
-        </div>
-      </section>
+      <SiteNav active="/projects" heroSelector="#catalogue-hero" />
 
       <section
         id="catalogue-hero"
