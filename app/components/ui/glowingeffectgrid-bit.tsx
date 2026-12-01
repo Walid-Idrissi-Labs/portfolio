@@ -225,7 +225,11 @@ const GlowingEffect = memo(
               "rounded-[inherit]",
               'after:content-[""] after:rounded-[inherit] after:absolute after:inset-[calc(-1*var(--glowingeffect-border-width))]',
               "after:[border:var(--glowingeffect-border-width)_solid_transparent]",
-              "after:[background:var(--gradient)] after:bg-fixed",
+              // Viewport-anchored gradient only where a mouse can chase it. A
+              // fixed background makes the browser repaint on every scroll
+              // frame and drop its fast (compositor-only) scroll path for the
+              // whole page, which is what phones need most.
+              "after:[background:var(--gradient)] pointer-fine:after:bg-fixed",
               "after:opacity-(--active) after:transition-opacity after:duration-300",
               "after:[mask-clip:padding-box,border-box]",
               "after:mask-intersect",

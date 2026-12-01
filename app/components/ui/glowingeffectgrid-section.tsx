@@ -156,7 +156,9 @@ const GridItem = ({
 
         {/* Card content — z-10 ensures it always sits above the image and overlay */}
         <div className="relative z-10 flex flex-1 flex-col justify-between gap-3">
-          <div className="w-fit rounded-lg border border-gray-600 p-2 bg-black/30 backdrop-blur-sm">
+          {/* The blur only shows once hover lifts the dark overlay off the
+              image, so touch screens skip the backdrop-filter pass. */}
+          <div className="w-fit rounded-lg border border-gray-600 p-2 bg-black/30 pointer-fine:backdrop-blur-sm">
             {icon}
           </div>
           <div className="space-y-3 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]">
